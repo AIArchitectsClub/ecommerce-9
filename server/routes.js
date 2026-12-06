@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import crypto from 'node:crypto'
 import { pool } from './db.js'
+import chat from './chat.js'
 
 const r = Router()
 const wrap = (fn) => (req, res, next) => fn(req, res).catch(next)
@@ -12,6 +13,8 @@ r.use((req, res, next) => {
   req.clientId = id
   next()
 })
+
+r.use(chat)
 
 const PRODUCT_COLS = `id, name, category, price::float8 AS price, emoji, color, rating, description, stock`
 const getCart = async (cid) =>

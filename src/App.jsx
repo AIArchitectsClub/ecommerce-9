@@ -6,6 +6,7 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Orders from './pages/Orders'
 import Wishlist from './pages/Wishlist'
+import ChatWidget from './components/ChatWidget'
 
 export default function App() {
   const { cartCount, wishlist, toast, status } = useShop()
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="*" element={<p className="empty">Page not found. <Link to="/">Back to shop</Link></p>} />
         </Routes>}
       </main>
+      <ChatWidget />
       {toast && <div className="toast" role="status">{toast}</div>}
     </>
   )
